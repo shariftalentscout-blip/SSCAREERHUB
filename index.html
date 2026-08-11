@@ -1,1 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS CAREER HUB | Building Careers. Businesses. Futures.</title>
 
+<style>
+:root{
+    --green:#087f5b;
+    --dark-green:#04543d;
+    --teal:#009688;
+    --dark-teal:#00695c;
+    --light-green:#e9f8f2;
+    --light-teal:#e8f7f5;
+    --white:#ffffff;
+    --dark:#12332b;
+    --gray:#64756f;
+    --border:#dcece6;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f7fbf9;
+    color:var(--dark);
+    line-height:1.6;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    box-shadow:0 4px 20px rgba(0,0,0,.06);
+}
+
+.navbar{
+    max-width:1200px;
+    margin:auto;
+    padding:14px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:900;
+    color:var(--dark-green);
+    letter-spacing:.5px;
+}
+
+.logo span{
+    color:var(--teal);
+}
+
+.nav-links{
+    display:flex;
+    gap:8px;
+    list-style:none;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--dark);
+    font-size:13px;
+    font-weight:700;
+    padding:9px 12px;
+    border-radius:8px;
+}
+
+.nav-links a:hover{
+    background:var(--light-green);
+    color:var(--green);
+}
+
+/* HERO */
+
+.hero{
+    min-height:88vh;
+    display:flex;
+    align-items:center;
+    background:
+    radial-gradient(circle at 85% 20%,rgba(0,150,136,.22),transparent 30%),
+    radial-gradient(circle at 15% 80%,rgba(8,127,91,.20),transparent 30%),
+    linear-gradient(135deg,#034b39,#00796b);
+    color:white;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero:before{
+    content:"∞";
+    position:absolute;
+    right:5%;
+    bottom:-100px;
+    font-size:500px;
+    font-weight:900;
+    color:rgba(255,255,255,.035);
+}
+
+.hero-content{
+    max-width:1200px;
+    margin:auto;
+    width:100%;
+    padding:80px 20px;
+    position:relative;
+    z-index:2;
+}
+
+.badge{
+    display:inline-block;
+    padding:7px 14px;
+    border-radius:30px;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.3);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(42px,7vw,76px);
+    line-height:1.05;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#72e0cc;
+}
+
+.hero p{
+    max-width:750px;
+    font-size:20px;
+    opacity:.94;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    border:0;
+    cursor:pointer;
+    padding:13px 21px;
+    border-radius:9px;
+    font-weight:800;
+    margin:5px;
+    transition:.2s;
+}
+
+.btn-primary{
+    background:white;
+    color:var(--dark-green);
+}
+
+.btn-primary:hover{
+    transform:translateY(-2px);
+}
+
+.btn-secondary{
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.35);
+    color:white;
+}
+
+.btn-secondary:hover{
+    background:rgba(255,255,255,.2);
+}
+
+/* GENERAL */
+
+section{
+    max-width:1200px;
+    margin:auto;
+    padding:85px 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-title h2{
+    font-size:38px;
+    color:var(--dark-green);
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:var(--gray);
+    max-width:700px;
+    margin:auto;
+}
+
+.section-label{
+    color:var(--teal);
+    font-weight:900;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+/* ABOUT */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.about-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:32px;
+    box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+
+.about-card h3{
+    color:var(--green);
+    margin-bottom:12px;
+    font-size:24px;
+}
+
+/* INITIATIVES */
+
+.initiatives{
+    background:#eef9f5;
+    max-width:none;
+}
+
+.initiatives-inner{
+    max-width:1200px;
+    margin:auto;
+}
+
+.initiative-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.initiative-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    box-shadow:0 10px 30px rgba(0,0,0,.06);
+    transition:.25s;
+}
+
+.initiative-card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 18px 40px rgba(0,0,0,.1);
+}
+
+.initiative-top{
+    padding:28px;
+    color:white;
+    background:linear-gradient(135deg,var(--dark-green),var(--teal));
+}
+
+.initiative-top .icon{
+    font-size:44px;
+    margin-bottom:12px;
+}
+
+.initiative-top h3{
+    font-size:25px;
+    margin-bottom:6px;
+}
+
+.initiative-top p{
+    opacity:.9;
+    font-size:14px;
+}
+
+.sub-brands{
+    padding:22px;
+}
+
+.sub-brand{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:15px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.sub-brand:last-child{
+    border-bottom:0;
+}
+
+.sub-brand strong{
+    color:var(--dark);
+}
+
+.sub-brand small{
+    display:block;
+    color:var(--gray);
+    margin-top:3px;
+}
+
+.explore{
+    border:0;
+    background:var(--green);
+    color:white;
+    padding:8px 12px;
+    border-radius:7px;
+    cursor:pointer;
+    font-size:11px;
+    font-weight:800;
+}
+
+.explore:hover{
+    background:var(--dark-green);
+}
+
+/* SPECIAL PROJECT */
+
+.special{
+    background:white;
+}
+
+.special-card{
+    max-width:900px;
+    margin:auto;
+    padding:45px;
+    border-radius:22px;
+    background:linear-gradient(135deg,#063f34,#00897b);
+    color:white;
+    text-align:center;
+    box-shadow:0 15px 45px rgba(0,0,0,.12);
+}
+
+.special-card .icon{
+    font-size:60px;
+}
+
+.special-card h3{
+    font-size:34px;
+    margin:12px 0;
+}
+
+.special-card p{
+    max-width:650px;
+    margin:0 auto 25px;
+    opacity:.92;
+}
+
+/* VISION */
+
+.vision{
+    background:linear-gradient(135deg,#f0faf7,#e8f7f5);
+}
+
+.vision-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.vision-card{
+    background:white;
+    padding:28px;
+    border-radius:16px;
+    text-align:center;
+    border:1px solid var(--border);
+}
+
+.vision-card .number{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 15px;
+    border-radius:50%;
+    background:var(--light-green);
+    color:var(--green);
+    font-weight:900;
+}
+
+/* CONTACT */
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.contact-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:32px;
+}
+
+.contact-card h3{
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+.contact-item{
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.contact-item:last-child{
+    border-bottom:0;
+}
+
+.contact-item strong{
+    display:block;
+    color:var(--dark);
+}
+
+.contact-item span{
+    color:var(--gray);
+}
+
+/* FOOTER */
+
+footer{
+    background:#043d31;
+    color:white;
+    padding:45px 20px 25px;
+}
+
+.footer-inner{
+    max-width:1200px;
+    margin:auto;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:35px;
+    padding-bottom:30px;
+}
+
+.footer-col h3{
+    margin-bottom:14px;
+}
+
+.footer-col a{
+    display:block;
+    color:#d8eee8;
+    text-decoration:none;
+    margin:7px 0;
+    font-size:14px;
+}
+
+.footer-col a:hover{
+    color:white;
+}
+
+.copyright{
+    border-top:1px solid rgba(255,255,255,.15);
+    padding-top:20px;
+    text-align:center;
+    color:#b9d9d1;
+    font-size:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .initiative-grid{
+        grid-template-columns:1fr;
+    }
+
+    .about-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .vision-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero{
+        min-height:75vh;
+    }
+
+    .hero h1{
+        font-size:43px;
+    }
+
+    .hero p{
+        font-size:17px;
+    }
+
+    section{
+        padding:60px 15px;
+    }
+
+    .section-title h2{
+        font-size:30px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="navbar">
+
+<div class="logo">
+SS <span>CAREER HUB</span>
+</div>
+
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#initiatives">Initiatives</a></li>
+<li><a href="#special">Special Project</a></li>
+<li><a href="#vision">Vision</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<span class="badge">
+THE PARENT BRAND
+</span>
+
+<h1>
+SS <span>CAREER HUB</span>
+</h1>
+
+<p>
+Building opportunities across careers, education, technology,
+business and future-focused initiatives — through a growing ecosystem
+of innovative platforms.
+</p>
+
+<a href="#initiatives" class="btn btn-primary">
+Explore Our Initiatives →
+</a>
+
+<a href="#about" class="btn btn-secondary">
+Discover SS Career Hub
+</a>
+
+</div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+<div class="section-title">
+
+<span class="section-label">
+ABOUT US
+</span>
+
+<h2>
+One Parent Brand. Multiple Possibilities.
+</h2>
+
+<p>
+SS Career Hub is the parent business bringing together
+different initiatives designed to create opportunities,
+build digital solutions and support future growth.
+</p>
+
+</div>
+
+
+<div class="about-grid">
+
+<div class="about-card">
+
+<h3>🎯 Our Purpose</h3>
+
+<p>
+To build meaningful platforms and initiatives that connect
+people, education, careers, businesses and technology.
+</p>
+
+</div>
+
+
+<div class="about-card">
+
+<h3>🚀 Our Approach</h3>
+
+<p>
+Each initiative has its own identity, purpose and ecosystem,
+while remaining connected under the SS Career Hub parent brand.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= INITIATIVES ================= -->
+
+<section class="initiatives" id="initiatives">
+
+<div class="initiatives-inner">
+
+<div class="section-title">
+
+<span class="section-label">
+OUR INITIATIVES
+</span>
+
+<h2>
+Explore Our Ecosystem
+</h2>
+
+<p>
+Three major initiatives. Six specialized sub-brands.
+One common vision under SS Career Hub.
+</p>
+
+</div>
+
+
+<div class="initiative-grid">
+
+
+<!-- CAMPUS -->
+
+<div class="initiative-card">
+
+<div class="initiative-top">
+
+<div class="icon">🎓</div>
+
+<h3>
+Campus Infinity 360
+</h3>
+
+<p>
+Career-focused initiative connecting campus and future opportunities.
+</p>
+
+</div>
+
+
+<div class="sub-brands">
+
+
+<div class="sub-brand">
+
+<div>
+<strong>Infinity 360</strong>
+<small>Campus ecosystem</small>
+</div>
+
+<button class="explore"
+onclick="openWebsite('Infinity 360')">
+EXPLORE
+</button>
+
+</div>
+
+
+<div class="sub-brand">
+
+<div>
+<strong>Infinity+ 360</strong>
+<small>Extended opportunities</small>
+</div>
+
+<button class="explore"
+onclick="openWebsite('Infinity+ 360')">
+EXPLORE
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- OPERATION -->
+
+<div class="initiative-card">
+
+<div class="initiative-top">
+
+<div class="icon">🏫</div>
+
+<h3>
+Operation Infinity
+</h3>
+
+<p>
+Education-focused initiative for the transition toward smart digital schooling.
+</p>
+
+</div>
+
+
+<div class="sub-brands">
+
+
+<div class="sub-brand">
+
+<div>
+<strong>Infinity One</strong>
+<small>Smart school platform</small>
+</div>
+
+<button class="explore"
+onclick="openWebsite('Infinity One')">
+EXPLORE
+</button>
+
+</div>
+
+
+<div class="sub-brand">
+
+<div>
+<strong>Student Study Hub</strong>
+<small>Student learning platform</small>
+</div>
+
+<button class="explore"
+onclick="openWebsite('Student Study Hub')">
+EXPLORE
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- BIZCORE -->
+
+<div class="initiative-card">
+
+<div class="initiative-top">
+
+<div class="icon">💼</div>
+
+<h3>
+Bizcore Infinity
+</h3>
+
+<p>
+Business-focused initiative designed around the modern business ecosystem.
+</p>
+
+</div>
+
+
+<div class="sub-brands">
+
+
+<div class="sub-brand">
+
+<div>
+<strong>Core Infinity</strong>
+<small>Business core ecosystem</small>
+</div>
+
+<button class="explore"
+onclick="openWebsite('Core Infinity')">
+EXPLORE
+</button>
+
+</div>
+
+
+<div class="sub-brand">
+
+<div>
+<strong>Core Infinity+</strong>
+<small>Extended business ecosystem</small>
+</div>
+
+<button class="explore"
+onclick="openWebsite('Core Infinity+')">
+EXPLORE
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= MOUNARAGAM ================= -->
+
+<section id="special" class="special">
+
+<div class="section-title">
+
+<span class="section-label">
+SPECIAL PROJECT
+</span>
+
+<h2>
+Mounaragam
+</h2>
+
+<p>
+A special website/project connected with the SS Career Hub ecosystem.
+</p>
+
+</div>
+
+
+<div class="special-card">
+
+<div class="icon">🎬</div>
+
+<h3>
+MOUNARAGAM
+</h3>
+
+<p>
+Explore the dedicated Mounaragam special website.
+</p>
+
+<button class="btn btn-primary"
+onclick="openWebsite('Mounaragam')">
+VISIT SPECIAL WEBSITE →
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= VISION ================= -->
+
+<section class="vision" id="vision">
+
+<div class="section-title">
+
+<span class="section-label">
+OUR VISION
+</span>
+
+<h2>
+Connect. Build. Grow.
+</h2>
+
+<p>
+The SS Career Hub ecosystem is designed around long-term
+opportunity creation and continuous innovation.
+</p>
+
+</div>
+
+
+<div class="vision-grid">
+
+
+<div class="vision-card">
+
+<div class="number">01</div>
+
+<h3>CONNECT</h3>
+
+<p>
+Connect people with opportunities, knowledge and platforms.
+</p>
+
+</div>
+
+
+<div class="vision-card">
+
+<div class="number">02</div>
+
+<h3>BUILD</h3>
+
+<p>
+Build useful initiatives, digital platforms and ecosystems.
+</p>
+
+</div>
+
+
+<div class="vision-card">
+
+<div class="number">03</div>
+
+<h3>GROW</h3>
+
+<p>
+Create sustainable growth and future-focused opportunities.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
+
+<div class="section-title">
+
+<span class="section-label">
+CONTACT
+</span>
+
+<h2>
+Let's Connect
+</h2>
+
+<p>
+For partnerships, opportunities, collaborations and enquiries.
+</p>
+
+</div>
+
+
+<div class="contact-grid">
+
+
+<div class="contact-card">
+
+<h3>SS CAREER HUB</h3>
+
+<div class="contact-item">
+<strong>Business</strong>
+<span>SS Career Hub</span>
+</div>
+
+<div class="contact-item">
+<strong>Founder & CEO</strong>
+<span>Shaik Sharif</span>
+</div>
+
+<div class="contact-item">
+<strong>Location</strong>
+<span>Bhimavaram, Andhra Pradesh, India</span>
+</div>
+
+</div>
+
+
+<div class="contact-card">
+
+<h3>Our Ecosystem</h3>
+
+<div class="contact-item">
+<strong>Campus Infinity 360</strong>
+<span>Career & Campus Initiative</span>
+</div>
+
+<div class="contact-item">
+<strong>Operation Infinity</strong>
+<span>Smart Education Initiative</span>
+</div>
+
+<div class="contact-item">
+<strong>Bizcore Infinity</strong>
+<span>Business Initiative</span>
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div class="footer-inner">
+
+<div class="footer-grid">
+
+
+<div class="footer-col">
+
+<h3>
+SS CAREER HUB
+</h3>
+
+<p style="color:#c8e4dc">
+Building careers, businesses, digital platforms
+and future-focused opportunities.
+</p>
+
+</div>
+
+
+<div class="footer-col">
+
+<h3>Initiatives</h3>
+
+<a href="#initiatives">
+Campus Infinity 360
+</a>
+
+<a href="#initiatives">
+Operation Infinity
+</a>
+
+<a href="#initiatives">
+Bizcore Infinity
+</a>
+
+</div>
+
+
+<div class="footer-col">
+
+<h3>Sub-Brands</h3>
+
+<a href="#initiatives">
+Infinity 360
+</a>
+
+<a href="#initiatives">
+Infinity+ 360
+</a>
+
+<a href="#initiatives">
+Infinity One
+</a>
+
+<a href="#initiatives">
+Student Study Hub
+</a>
+
+<a href="#initiatives">
+Core Infinity
+</a>
+
+<a href="#initiatives">
+Core Infinity+
+</a>
+
+<a href="#special">
+Mounaragam
+</a>
+
+</div>
+
+
+</div>
+
+
+<div class="copyright">
+
+Copyright © 2026 SS CAREER HUB.
+Designed & Developed by Shaik Sharif.
+All Rights Reserved.
+
+<br><br>
+
+Unauthorized reproduction, copying, or distribution of this material,
+in whole or in part, is prohibited without prior written permission.
+
+</div>
+
+</div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/*
+=========================================================
+WEBSITE LINKS
+=========================================================
+
+Replace the "#" values below with the actual GitHub Pages
+URLs of your six sub-brand websites and Mounaragam website.
+
+Example:
+"Infinity 360":"https://yourusername.github.io/infinity360/"
+=========================================================
+*/
+
+const websites = {
+
+"Infinity 360":"#",
+
+"Infinity+ 360":"#",
+
+"Infinity One":"#",
+
+"Student Study Hub":"#",
+
+"Core Infinity":"#",
+
+"Core Infinity+":"#",
+
+"Mounaragam":"#"
+
+};
+
+
+function openWebsite(name){
+
+const url = websites[name];
+
+if(url && url !== "#"){
+
+window.open(url,"_blank");
+
+}else{
+
+alert(
+name +
+" website link will be connected here."
+);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
